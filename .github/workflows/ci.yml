@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate sources (CI scale)
+        run: python generate_data.py --scale ci
+      - name: Load DuckDB warehouse
+        run: python pipeline/load_duckdb.py
+      - name: dbt build (run + tests)
+        run: dbt build
+      - name: pytest
+        run: PYTHONPATH=. pytest -q
+      - name: Reliability report
+        run: python analysis/reliability_report.py
+      - name: Upload reliability report
+        uses: actions/upload-artifact@v4
+        with:
+          name: reliability-report
+          path: artifacts/reliability_report.json

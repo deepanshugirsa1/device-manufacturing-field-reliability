@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw heterogeneous sources landed from the factory and field."
+    schema: raw
+    tables:
+      - name: mes_build
+        description: "Manufacturing execution system build records, one row per serial."
+      - name: eol_test
+        description: "End-of-line functional test results."
+      - name: field_telemetry
+        description: "Device telemetry events emitted in the field."
+      - name: rma_returns
+        description: "Return merchandise authorizations / field returns."
+      - name: firmware_ota
+        description: "Over-the-air firmware update events."

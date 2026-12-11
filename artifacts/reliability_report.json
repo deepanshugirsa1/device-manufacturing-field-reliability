@@ -1,0 +1,45 @@
+{
+  "scale": {
+    "serials": 180000,
+    "telemetry_events": 32038922,
+    "sources_integrated": 5,
+    "lots": 42
+  },
+  "returns": {
+    "total_returns": 5024,
+    "overall_return_rate": 0.0279
+  },
+  "lot_concentration": {
+    "top3_share_pct": 60.8,
+    "top3": [
+      {
+        "lot_code": "LOT-007",
+        "returns": 1049,
+        "pct_of_total": 20.9,
+        "return_rate": 0.2449
+      },
+      {
+        "lot_code": "LOT-033",
+        "returns": 1021,
+        "pct_of_total": 20.3,
+        "return_rate": 0.2354
+      },
+      {
+        "lot_code": "LOT-019",
+        "returns": 985,
+        "pct_of_total": 19.6,
+        "return_rate": 0.2314
+      }
+    ]
+  },
+  "fault_signature": {
+    "avg_fault_returned": 10.64,
+    "avg_fault_healthy": 2.67,
+    "ratio": 3.98
+  },
+  "worst_build_station": {
+    "station": "ST-06",
+    "return_rate": 0.0326,
+    "line_avg_return_rate": 0.0279
+  }
+}

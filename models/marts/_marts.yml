@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_device_reliability
+    description: "Serial-level reliability grain: build attributes, field health, return outcome."
+    columns:
+      - name: serial_id
+        tests: [not_null, unique]
+      - name: is_returned
+        tests:
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+  - name: mart_lot_reliability
+    description: "Lot-level return concentration with rank and share of total returns."
+    columns:
+      - name: lot_code
+        tests: [not_null, unique]
+      - name: return_rank
+        tests: [not_null, unique]
+  - name: mart_station_reliability
+    columns:
+      - name: build_station
+        tests: [not_null, unique]

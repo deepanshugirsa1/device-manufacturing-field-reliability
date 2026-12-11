@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_mes_build
+    columns:
+      - name: serial_id
+        tests: [not_null, unique]
+      - name: lot_code
+        tests: [not_null]
+      - name: build_station
+        tests: [not_null]
+  - name: stg_eol_test
+    columns:
+      - name: serial_id
+        tests: [not_null, unique]
+      - name: eol_status
+        tests:
+          - accepted_values:
+              values: ["PASS", "FAIL"]
+  - name: stg_field_telemetry
+    columns:
+      - name: serial_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_mes_build')
+              field: serial_id
+      - name: is_fault
+        tests:
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+  - name: stg_rma_returns
+    columns:
+      - name: serial_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_mes_build')
+              field: serial_id
+      - name: failure_code
+        tests: [not_null]
+  - name: stg_firmware_ota
+    columns:
+      - name: serial_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_mes_build')
+              field: serial_id

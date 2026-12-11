@@ -1,0 +1,18 @@
+name: "device_reliability"
+version: "1.0.0"
+config-version: 2
+profile: "device_reliability"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  device_reliability:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
